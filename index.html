@@ -112,7 +112,7 @@
   .svc-go svg{width:18px;height:18px}
 
   @media (min-width:900px){
-    .fx .svc{height:100vh;padding:0;display:flex;align-items:center}
+    .fx .svc{min-height:100vh;padding:12vh 0;display:flex;align-items:center}
     .fx .svc .wrap{display:grid;grid-template-columns:1.15fr .85fr;grid-template-rows:auto auto;column-gap:5vw;align-items:center;align-content:center}
     .fx .svc-head{grid-column:1;grid-row:1;margin-bottom:3vh;padding-right:2vw}
     .fx .svc-head h2{font-size:clamp(1.1rem,1.4vw,1.3rem);font-family:var(--body);letter-spacing:.22em;text-transform:uppercase;color:var(--gold-1)}
@@ -150,23 +150,28 @@
   .dest:hover em{background:var(--gold-1);color:var(--night);border-color:var(--gold-1)}
   .dest-num{position:absolute;top:22px;right:26px;font-family:var(--display);font-size:1.1rem;color:rgba(255,255,255,.7)}
 
-  @media (min-width:900px){
-    .fx .destinos{height:100vh;padding:0}
-    .fx .dest-track{display:flex;align-items:center;gap:2.2vw;width:max-content;height:100%;margin:0;padding:0 6vw}
-    .fx .dest-intro{flex:0 0 34vw;margin:0}
-    .fx .dest{flex:0 0 32vw;height:72vh}
-    .fx .dest:nth-of-type(even){height:60vh;margin-top:10vh}
-  }
+  /* Destinos: carrossel livre. A página continua descendo normalmente; para o lado é opcional */
+  .dest-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:20px;width:100%;padding:0 max(4vw,calc((100vw - 1240px)/2)) 12px;scroll-padding-inline:max(4vw,calc((100vw - 1240px)/2));scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab}
+  .dest-track::-webkit-scrollbar{display:none}
+  .dest-track.arrastando{cursor:grabbing;scroll-snap-type:none}
+  .dest-track.arrastando .dest{pointer-events:none}
+  .dest-intro{display:none}
+  .dest{flex:0 0 min(31vw,400px);height:480px;scroll-snap-align:start}
+  .dest-mob-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:32px}
+  .dest-head-txt h2{font-size:clamp(2.6rem,6vw,5.2rem);margin:14px 0 8px}
+  .dest-head-txt p{color:var(--soft)}
+  .dest-setas{display:flex;gap:10px;flex:none}
+  .dest-setas button{width:54px;height:54px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s,border-color .2s,opacity .2s}
+  .dest-setas button:hover:not(:disabled){background:var(--gold-1);color:var(--night);border-color:var(--gold-1)}
+  .dest-setas button:disabled{opacity:.3;cursor:default}
+  .dest-setas button:focus-visible{outline:2px solid var(--gold-1);outline-offset:3px}
+  .dest-setas svg{width:20px;height:20px}
   @media (max-width:899px){
-    .dest-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;width:100%;padding:0 4% 10px;scrollbar-width:none}
-    .dest-track::-webkit-scrollbar{display:none}
-    .dest-intro{flex:0 0 100%;display:none}
+    .dest-track{gap:14px;padding:0 4% 10px;scroll-padding-inline:4%;cursor:auto}
     .dest{flex:0 0 80%;height:460px;scroll-snap-align:center}
-    .dest-mob-head{display:block!important}
+    .dest-setas{display:none}
   }
-  .dest-mob-head{display:none;margin-bottom:28px}
-  .dest-mob-head h2{font-size:clamp(2.6rem,9vw,3.4rem);margin:12px 0 8px}
-  .dest-mob-head p{color:var(--soft)}
+  @media (max-width:899px){.dest-head-txt h2{font-size:clamp(2.6rem,9vw,3.4rem);margin:12px 0 8px}}
 
   /* ---------- 05 Por que (janela) ---------- */
   .why{position:relative;background:var(--cloud);color:var(--night);padding:14vh 0}
@@ -385,18 +390,20 @@
   </div>
 </section>
 
-<!-- 04 Destinos: no computador, a faixa corre de lado enquanto a página desce -->
+<!-- 04 Destinos: carrossel para o lado, sem prender a rolagem da página -->
 <section class="destinos" id="destinos">
   <div class="wrap dest-mob-head">
-    <p class="kicker">Inspirações para sua próxima viagem</p>
-    <h2>Destinos em destaque</h2>
-  </div>
-  <div class="dest-track">
-    <div class="dest-intro">
+    <div class="dest-head-txt">
       <p class="kicker">Inspirações para sua próxima viagem</p>
       <h2>Destinos em destaque</h2>
-      <p class="so-fx">Role a página e escolha o próximo.</p>
+      <p>Arraste para o lado e escolha o próximo.</p>
     </div>
+    <div class="dest-setas">
+      <button type="button" class="dest-ant" aria-label="Destinos anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="dest-prox" aria-label="Próximos destinos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+  <div class="dest-track">
     <a class="dest" href="https://wa.me/5592993556036?text=Ol%C3%A1%2C%20VOAR%21%20Quero%20cotar%20uma%20viagem%20para%20Rio%20de%20Janeiro." target="_blank" rel="noopener">
       <span class="dest-slides"><img class="on" loading="lazy" alt="Rio de Janeiro, Brasil" src="https://images.unsplash.com/photo-1596573677494-accc8fbe89e8?auto=format&fit=crop&q=72&w=1200"><img alt="" data-src="https://images.unsplash.com/photo-1765810546323-398fafef2379?auto=format&fit=crop&q=72&w=1200"><img alt="" data-src="https://images.unsplash.com/photo-1606593229618-5d6a0e9ce65a?auto=format&fit=crop&q=72&w=1200"><img alt="" data-src="https://images.unsplash.com/photo-1701397166070-9c5b9115daf4?auto=format&fit=crop&q=72&w=1200"><img alt="" data-src="https://images.unsplash.com/photo-1544991337-95176b5233c4?auto=format&fit=crop&q=72&w=1200"></span>
       <span class="dest-num">01</span><span class="dest-info"><small>Brasil</small><strong>Rio de Janeiro</strong><em>Cotar viagem</em></span></a>
@@ -535,6 +542,25 @@
 
 
 <script>
+/* Destinos: setas e arraste com o mouse */
+(() => {
+  const t = document.querySelector('.dest-track'); if (!t) return;
+  const ant = document.querySelector('.dest-ant'), prox = document.querySelector('.dest-prox');
+  const passo = () => { const c = t.querySelector('.dest'); return c ? c.offsetWidth + 20 : 400; };
+  const atualizar = () => { ant.disabled = t.scrollLeft < 8; prox.disabled = t.scrollLeft > t.scrollWidth - t.clientWidth - 8; };
+  ant.addEventListener('click', () => t.scrollBy({ left: -passo(), behavior: 'smooth' }));
+  prox.addEventListener('click', () => t.scrollBy({ left: passo(), behavior: 'smooth' }));
+  t.addEventListener('scroll', atualizar, { passive: true }); addEventListener('resize', atualizar); atualizar();
+  let x0 = 0, s0 = 0, ativo = false, moveu = false;
+  t.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; ativo = true; moveu = false; x0 = e.clientX; s0 = t.scrollLeft; });
+  addEventListener('pointermove', e => { if (!ativo) return; const dx = e.clientX - x0;
+    if (!moveu && Math.abs(dx) > 6) { moveu = true; t.classList.add('arrastando'); }
+    if (moveu) { e.preventDefault(); t.scrollLeft = s0 - dx; } });
+  addEventListener('pointerup', () => { if (!ativo) return; ativo = false;
+    if (moveu) { const sl = t.scrollLeft; t.classList.remove('arrastando'); t.scrollLeft = sl; } });
+  t.addEventListener('click', e => { if (moveu) { e.preventDefault(); e.stopPropagation(); moveu = false; } }, true);
+  t.addEventListener('dragstart', e => e.preventDefault());
+})();
 /* Destinos: troca de foto a cada 5 segundos, só quando o cartão está na tela */
 (function(){
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -673,7 +699,7 @@
 
   const mm = gsap.matchMedia();
   mm.add('(min-width: 900px)', () => {
-    /* ---------- 03 Serviços: lista parada, foto trocando ---------- */
+    /* ---------- 03 Serviços: lista com foto trocando ---------- */
     const itens = gsap.utils.toArray('.svc-item'), fotos = gsap.utils.toArray('.svc-media img');
     const contador = $('.svc-count b'), n = itens.length;
     let atual = -1;
@@ -685,19 +711,16 @@
     };
     fotos.forEach(f => f.loading = 'eager');
     ativar(0);
-    const st = ScrollTrigger.create({ trigger: '.svc', start: 'top top', end: () => '+=' + innerHeight * n * 0.55, pin: true,
-      onUpdate: s => ativar(Math.min(n - 1, Math.floor(s.progress * n))) });
-    itens.forEach((el, k) => el.addEventListener('mouseenter', () => ativar(k)));
+    /* sem prender a rolagem: o cliente passa o mouse para escolher; parado, troca sozinho */
+    let pausa = false, relogio = null;
+    const sec = $('.svc');
+    const girar = () => { if (!pausa) ativar((atual + 1) % n); };
+    const vis = new IntersectionObserver(([e]) => { clearInterval(relogio); if (e.isIntersecting) relogio = setInterval(girar, 3500); }, { threshold: 0.4 });
+    vis.observe(sec);
+    itens.forEach((el, k) => { el.addEventListener('mouseenter', () => { pausa = true; ativar(k); }); el.addEventListener('focusin', () => { pausa = true; ativar(k); }); });
+    const lista = $('.svc-list'); lista.addEventListener('mouseleave', () => pausa = false); lista.addEventListener('focusout', () => pausa = false);
 
-    /* ---------- 04 Destinos: faixa horizontal ---------- */
-    const trilho = $('.dest-track');
-    const distancia = () => trilho.scrollWidth - innerWidth;
-    const corrida = gsap.to(trilho, { x: () => -distancia(), ease: 'none',
-      scrollTrigger: { trigger: '.destinos', start: 'top top', end: () => '+=' + distancia(), pin: true, scrub: 1, invalidateOnRefresh: true } });
-    gsap.utils.toArray('.dest .dest-slides').forEach(img => gsap.fromTo(img, { xPercent: -6 }, { xPercent: 6, ease: 'none',
-      scrollTrigger: { trigger: img.parentNode, containerAnimation: corrida, start: 'left right', end: 'right left', scrub: true } }));
-
-    return () => { itens.forEach(el => el.classList.remove('on')); itens[0].classList.add('on'); st.kill(); };
+    return () => { itens.forEach(el => el.classList.remove('on')); itens[0].classList.add('on'); vis.disconnect(); clearInterval(relogio); };
   });
 
   /* ---------- 05 A janela do avião abre ---------- */
